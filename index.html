@@ -4,45 +4,472 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5efe5">
-  <title>Старт без хаоса — первый интерактивный макет</title>
+  <title>Старт без хаоса — уроки 1–3</title>
   <style>
-    :root{--paper:#f5efe5;--ink:#253d37;--coral:#e66b4f;--mint:#c8ded0;--line:#d9d3c7;--muted:#6e7770;--white:#fffdf8;--shadow:0 20px 70px #253d3718}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
-    .page{max-width:1100px;margin:auto;padding:32px 28px 60px}.eyebrow{font-family:Verdana,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--coral);font-weight:700}.brand{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px}.brand h1{font-size:26px;margin:8px 0 0;font-weight:500}.prototype{border:1px solid var(--line);border-radius:30px;padding:8px 13px;font:12px Verdana,sans-serif;color:var(--muted)}
-    .intro{display:grid;grid-template-columns:1fr 1.1fr;gap:45px;align-items:center;padding:48px 0 32px}.intro h2{font-size:clamp(32px,4vw,54px);line-height:1.06;font-weight:400;margin:0 0 20px}.intro p{font:16px/1.65 Verdana,sans-serif;color:var(--muted);max-width:430px}.note{font:13px/1.55 Verdana,sans-serif!important;border-left:3px solid var(--coral);padding-left:14px}.bot-shell{background:#e3ded4;border-radius:30px;padding:16px;box-shadow:var(--shadow);max-width:490px;width:100%;justify-self:end}.bot-top{display:flex;gap:12px;align-items:center;padding:7px 8px 17px}.avatar{width:43px;height:43px;background:var(--ink);color:var(--white);border-radius:50%;display:grid;place-items:center;font-size:21px}.bot-name{font-weight:700}.bot-status{font:11px Verdana,sans-serif;color:var(--muted);margin-top:4px}.chat{background:var(--white);border-radius:20px;padding:22px;min-height:400px}.message{background:var(--paper);padding:17px 18px;border-radius:4px 17px 17px 17px;line-height:1.55;max-width:94%;margin-bottom:15px;animation:appear .3s ease}.message strong{font-weight:600}.actions{display:grid;gap:10px;margin-top:20px}.primary,.secondary{border:0;border-radius:12px;padding:14px 16px;text-align:left;line-height:1.35}.primary{background:var(--coral);color:white}.primary:hover{background:#d95b3f}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}textarea{width:100%;min-height:125px;border:1px solid var(--line);border-radius:12px;background:white;padding:14px;resize:vertical;line-height:1.5;color:var(--ink)}.hint,.error{font:12px/1.5 Verdana,sans-serif;color:var(--muted)}.error{color:#a33b29}.checks{font:14px/1.6 Verdana,sans-serif}.checks label{display:block;margin:8px 0}.checks input{accent-color:var(--coral);margin-right:8px}.star{text-align:center;padding:18px}.star-mark{font-size:58px;color:var(--coral);animation:pop .5s ease}.material{border-left:3px solid var(--mint);padding:4px 15px;margin:14px 0}.progress{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);margin-top:28px;padding-top:22px;font:12px Verdana,sans-serif;color:var(--muted)}.bar{height:7px;background:#ded8cc;border-radius:8px;overflow:hidden;flex:1}.bar span{display:block;background:var(--coral);height:100%;transition:width .4s}.restart{border:0;background:none;text-decoration:underline;color:var(--muted);padding:0;font:12px Verdana,sans-serif}
-    @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes pop{from{transform:scale(.5)}to{transform:scale(1)}}
-    @media(max-width:750px){.page{padding:20px 15px 40px}.intro{grid-template-columns:1fr;padding-top:30px;gap:15px}.intro h2{font-size:37px}.bot-shell{justify-self:center}.brand h1{font-size:21px}.prototype{font-size:10px}.chat{min-height:350px}}
-  </style>
+:root{--paper:#f5efe5;--ink:#253d37;--coral:#e66b4f;--coral-dark:#bd4e37;--mint:#c8ded0;--line:#d9d3c7;--muted:#66716a;--white:#fffdf8;--shadow:0 24px 75px #253d3718;--soft:#eee7dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;background-image:radial-gradient(#253d370b .7px,transparent .7px);background-size:9px 9px}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.page{max-width:1180px;margin:auto;padding:32px 28px 60px}.eyebrow{font-family:Verdana,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--coral-dark);font-weight:700}.brand{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px}.brand h1{font-size:27px;margin:8px 0 0;font-weight:500}.prototype{border:1px solid var(--line);border-radius:30px;padding:8px 13px;font:12px Verdana,sans-serif;color:var(--muted);background:#fffdf866}
+.intro{display:grid;grid-template-columns:1fr 1.15fr;gap:45px;align-items:start;padding:48px 0 32px}.intro-copy{padding-top:35px}.chapter{font:11px Verdana,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--coral-dark);margin-bottom:18px}.intro h2{font-size:clamp(38px,4.2vw,60px);line-height:1.04;font-weight:400;margin:0 0 24px;letter-spacing:-1.8px}.intro p{font:15px/1.75 Verdana,sans-serif;color:var(--muted);max-width:440px}.note{font:12px/1.65 Verdana,sans-serif!important;border-left:3px solid var(--coral);padding-left:14px}.route-note{display:flex;gap:15px;align-items:flex-start;border-top:1px solid var(--line);margin-top:32px;padding-top:20px;max-width:440px}.route-note span{font:13px Verdana,sans-serif;color:var(--coral-dark);border:1px solid var(--line);border-radius:50%;min-width:36px;height:36px;display:grid;place-items:center}.route-note p{font-size:12px;margin:0}
+.bot-shell{background:#e3ded4;border-radius:30px;padding:16px;box-shadow:var(--shadow);max-width:530px;width:100%;justify-self:end;position:relative}.bot-top{display:flex;gap:12px;align-items:center;padding:7px 8px 15px}.avatar{width:43px;height:43px;background:var(--ink);color:var(--white);border-radius:50%;display:grid;place-items:center;font-size:21px}.bot-name{font-weight:700}.bot-status{font:10px Verdana,sans-serif;color:var(--muted);margin-top:4px}.navigation{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 10px}.navigation button{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font:12px Verdana,sans-serif}.navigation button:hover{background:#fffdf86b;color:var(--ink)}.chat{background:var(--white);border-radius:20px;padding:22px;min-height:420px;overflow:hidden}.message{background:var(--paper);padding:17px 18px;border-radius:4px 17px 17px 17px;line-height:1.58;max-width:97%;margin-bottom:15px;animation:appear .25s ease}.message strong{font-weight:600}.message p{margin:0 0 11px}.message p:last-child{margin-bottom:0}.message ol{padding-left:21px;margin:10px 0 0}.message li{margin:7px 0}.lesson-kicker{font:10px Verdana,sans-serif;color:var(--coral-dark);text-transform:uppercase;letter-spacing:1.4px;margin-bottom:8px}.lesson-title{font-size:25px;line-height:1.15;font-weight:500;margin:0 0 10px}.meta{font:11px/1.5 Verdana,sans-serif;color:var(--muted)}.actions{display:grid;gap:10px;margin-top:20px}.primary,.secondary,.text-button{border:0;border-radius:12px;padding:14px 16px;text-align:left;line-height:1.35}.primary{background:var(--coral);color:white;box-shadow:0 5px 14px #e66b4f25}.primary:hover{background:#d95b3f}.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.secondary:hover{background:var(--paper)}.text-button{padding:9px 0;background:none;text-decoration:underline;color:var(--muted);font:12px Verdana,sans-serif}.field{margin:22px 0}.field label{display:block;font-weight:600;line-height:1.4;margin-bottom:8px}.hint,.error,.draft-status{font:11px/1.55 Verdana,sans-serif;color:var(--muted)}.error{color:#9f3424;padding:8px 0}.draft-status{margin-top:12px}textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;background:white;padding:13px;resize:vertical;line-height:1.5;color:var(--ink);margin-top:8px}textarea:focus{border-color:var(--coral)}.checks{font:13px/1.55 Verdana,sans-serif}.checks label{display:flex;align-items:flex-start;gap:9px;margin:12px 0}.checks input{accent-color:var(--coral);margin:3px 0 0;flex:none;width:16px;height:16px}.star{text-align:center;padding:15px}.star-mark{font-size:58px;color:var(--coral);animation:pop .4s ease}.star h2{font-weight:500}.star p{line-height:1.6}.material{border-left:3px solid var(--mint);padding:4px 15px;margin:14px 0;line-height:1.55;white-space:normal}.material h3{font-size:21px;font-weight:500}.material-field{margin:16px 0}.material-field strong{font:11px/1.5 Verdana,sans-serif;color:var(--muted);display:block;margin-bottom:5px}.material-field p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.progress{display:flex;align-items:center;gap:12px;border-top:1px solid #c9c3b9;margin-top:12px;padding:18px 3px 2px;font:10px Verdana,sans-serif;color:var(--muted)}.bar{height:6px;background:#cec8bd;border-radius:8px;overflow:hidden;flex:1}.bar span{display:block;background:var(--coral);height:100%;transition:width .3s}.restart{border:0;background:none;text-decoration:underline;color:var(--muted);padding:0;font:10px Verdana,sans-serif;white-space:nowrap}
+.route-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#fffdf8}.route-card.done{border-left:4px solid #79a98d}.route-card.locked{background:#f0ece4}.route-card h3{font-size:19px;font-weight:500;margin:7px 0}.route-card p{font:12px/1.55 Verdana,sans-serif;color:var(--muted);margin:7px 0 13px}.route-card .primary,.route-card .secondary{padding:10px 12px;font-size:14px}.status-pill{font:10px Verdana,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--coral-dark)}details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#fffdf8}summary{cursor:pointer;padding:13px 14px;font-weight:600;line-height:1.4}details .details-body{border-top:1px solid var(--line);padding:14px;line-height:1.55}details pre{font:12px/1.55 Verdana,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:12px;border-radius:9px}.example{white-space:pre-wrap;font-size:14px}.demo-control{border:1px dashed var(--coral);padding:12px;border-radius:12px;margin-top:18px}.demo-control p{font:11px/1.5 Verdana,sans-serif;color:var(--muted)}.empty{text-align:center;padding:25px 12px;color:var(--muted)}.empty-mark{font-size:40px;color:var(--coral);margin-bottom:10px}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes pop{from{transform:scale(.65)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.message,.star-mark{animation:none}.bar span{transition:none}}
+@media(max-width:780px){.page{padding:20px 15px 40px}.intro{grid-template-columns:1fr;padding-top:28px;gap:20px}.intro-copy{padding-top:0}.intro h2{font-size:40px}.intro p{max-width:none}.route-note{display:none}.bot-shell{justify-self:center}.brand h1{font-size:21px}.prototype{font-size:9px;max-width:150px;text-align:center}.chat{min-height:350px;padding:17px}.brand{align-items:flex-start}.eyebrow{font-size:9px}.lesson-title{font-size:23px}}
+@media(max-width:380px){.page{padding-left:9px;padding-right:9px}.bot-shell{padding:10px;border-radius:22px}.chat{padding:13px}.message{padding:14px}.brand{gap:8px}.prototype{max-width:125px}.intro h2{font-size:35px}}
+
+</style>
 </head>
 <body>
 <main class="page">
-  <header class="brand"><div><div class="eyebrow">14 дней к своей системе действий</div><h1>Старт без хаоса</h1></div><span class="prototype">Интерактивный макет · шаг 1</span></header>
+  <header class="brand">
+    <div><div class="eyebrow">14 дней к своей системе действий</div><h1>Старт без хаоса</h1></div>
+    <span class="prototype">Интерактивный макет · уроки 1–3</span>
+  </header>
   <section class="intro">
-    <div><h2>Не всё сразу.<br>Один шаг сегодня.</h2><p>Проверяем самое начало будущего Telegram-бота: понятен ли вход, задание и момент получения первой звезды.</p><p class="note">Это браузерный макет, а не настоящий Telegram-бот. Ответ сохраняется только в этом браузере; никуда не отправляется.</p></div>
+    <div class="intro-copy">
+      <div class="chapter">Содержательный пакет · шаг 2</div>
+      <h2>Не всё сразу.<br>Один шаг сегодня.</h2>
+      <p>Три полных урока: личная цель, первая работа с нейросетью и своё позиционирование. Каждый заканчивается сохранённым практическим результатом.</p>
+      <p class="note">Это браузерный макет, а не настоящий Telegram-бот. Ответы сохраняются только в этом браузере и никуда не отправляются.</p>
+      <div class="route-note"><span>01</span><p>Сначала проверяем качество уроков. Дни 4–14 и живой бот появятся после содержательного теста.</p></div>
+    </div>
     <div class="bot-shell" aria-label="Макет Telegram-бота">
       <div class="bot-top"><div class="avatar">С</div><div><div class="bot-name">Старт без хаоса</div><div class="bot-status">учебный макет · ответы не отправляются</div></div></div>
+      <nav class="navigation" aria-label="Основная навигация">
+        <button id="navRoute" type="button">Маршрут</button>
+        <button id="navMaterials" type="button">Мои материалы</button>
+      </nav>
       <div class="chat" id="chat" aria-live="polite"></div>
-      <div class="progress"><span id="progressText">Старт</span><div class="bar"><span id="bar" style="width:5%"></span></div><button class="restart" id="restart">Начать заново</button></div>
+      <div class="progress"><span id="progressText">Старт</span><div class="bar"><span id="bar" style="width:4%"></span></div><button class="restart" id="restart">Начать заново</button></div>
     </div>
   </section>
 </main>
 <script>
-const chat=document.querySelector('#chat'),bar=document.querySelector('#bar'),progressText=document.querySelector('#progressText');
-const saved=()=>{try{return JSON.parse(localStorage.getItem('start-bez-haosa-demo')||'{}')}catch{return {}}};
-let data=saved(),step=data.step||'welcome';
-function save(){try{localStorage.setItem('start-bez-haosa-demo',JSON.stringify({step,answer:data.answer||''}))}catch{}}
-function progress(text,width){progressText.textContent=text;bar.style.width=width+'%'}
-function message(html){return `<div class="message">${html}</div>`}
-function render(){chat.innerHTML='';save();
-  if(step==='welcome'){progress('Старт',5);chat.innerHTML=message('<strong>Здравствуйте!</strong><br>Я помогу пройти путь от растерянности к понятной системе действий. Каждый день — один короткий урок и один практический результат. Можно двигаться медленнее: прогресс не обнуляется.')+`<div class="actions"><button class="primary" id="begin">Посмотреть первый шаг →</button></div>`;document.querySelector('#begin').onclick=()=>{step='lesson';render()};}
-  if(step==='lesson'){progress('День 1 · цель',25);chat.innerHTML=message('<strong>День 1. Личная цель</strong><br>Не нужно сразу строить большой бизнес-план. Начнём с ответа: что вы хотите изменить благодаря новой деятельности?')+message('<strong>Пример</strong><br>«Хочу выделить 5 часов в неделю, научиться спокойно рассказывать о своей деятельности и провести первые разговоры без навязчивости».')+`<label for="answer"><strong>Ваша цель на ближайший месяц</strong></label><p class="hint">Одно конкретное изменение и сколько времени вы готовы выделять. Не указывайте личные данные других людей.</p><textarea id="answer" placeholder="Например: хочу..."></textarea><div class="actions"><button class="primary" id="submit">Сохранить мой ответ</button></div><div id="error" class="error" role="alert"></div>`;const area=document.querySelector('#answer');area.value=data.answer||'';area.oninput=()=>{data.answer=area.value;save()};document.querySelector('#submit').onclick=()=>{data.answer=area.value.trim();if(data.answer.length<20){document.querySelector('#error').textContent='Добавьте немного конкретики — минимум 20 символов. Ваш текст уже сохранён.';save();return}step='check';render()};}
-  if(step==='check'){progress('День 1 · самопроверка',55);chat.innerHTML=message('<strong>Проверим ответ вместе</strong><br>Звезда начисляется не за красивую формулировку, а за выполненное задание.')+`<div class="material">${escapeHtml(data.answer).replace(/\n/g,'<br>')}</div><div class="checks"><label><input type="checkbox" id="specific"> Я записала(а) понятную цель</label><label><input type="checkbox" id="time"> Я указала(а) доступное время или ритм</label></div><div class="actions"><button class="primary" id="confirm">Подтвердить выполнение</button><button class="secondary" id="edit">Вернуться и исправить</button></div><div id="error" class="error" role="alert"></div>`;document.querySelector('#edit').onclick=()=>{step='lesson';render()};document.querySelector('#confirm').onclick=()=>{if(!document.querySelector('#specific').checked||!document.querySelector('#time').checked){document.querySelector('#error').textContent='Отметьте оба пункта или вернитесь к ответу и дополните его.';return}step='star';render()};}
-  if(step==='star'){progress('1 звезда · Новичок',75);chat.innerHTML=`<div class="star"><div class="star-mark">★</div><h2>Первый шаг сделан</h2><p>+1 звезда за личную цель<br>Всего: 1 из 28 · Статус: Новичок</p></div>`+message('Следующий урок откроется <strong>завтра</strong>. Накопленные уроки не будут выдаваться пачкой: маршрут остаётся последовательным.')+`<div class="actions"><button class="primary" id="materials">Открыть «Мои материалы»</button></div>`;document.querySelector('#materials').onclick=()=>{step='materials';render()};}
-  if(step==='materials'){progress('Материал сохранён',100);chat.innerHTML=message('<strong>Мои материалы</strong><br>День 1 · Личная цель')+`<div class="material">${escapeHtml(data.answer).replace(/\n/g,'<br>')}</div>`+message('В рабочей версии здесь будут результаты всех 14 уроков, редактирование и выгрузка одним документом.')+`<div class="actions"><button class="secondary" id="edit">Изменить ответ</button></div>`;document.querySelector('#edit').onclick=()=>{step='lesson';render()};}
+/* Единый источник содержания уроков 1–3. Не содержит ответов участников. */
+const START_LESSONS = [
+  {
+    day: 1,
+    slug: 'goal-and-rhythm',
+    title: 'Личная цель и посильный темп',
+    shortTitle: 'Цель и темп',
+    duration: '25–35 минут',
+    result: 'Личная цель, доступный ритм и стартовая самооценка',
+    goal: 'Определить, ради чего ты проходишь маршрут, сколько времени действительно можешь выделять и с какого уровня уверенности начинаешь.',
+    theory: [
+      'На старте не нужен большой бизнес-план. Нужна своя понятная цель: какое изменение или навык ты хочешь получить в ближайший месяц.',
+      'Цель не обязана быть громкой. «Научиться спокойно рассказывать о своей деятельности» — рабочая цель. «Стать успешной» — слишком общая формулировка, по ней трудно понять следующий шаг.',
+      'Стартовая самооценка нужна не для критики. В конце маршрута ты сможешь сравнить, что стало понятнее и какие действия уже не вызывают прежнего напряжения.'
+    ],
+    example: 'Цель: за ближайший месяц научиться спокойно представляться и объяснять, чем я занимаюсь, без навязчивости.\nВремя: 5 часов в неделю — по 30 минут в четыре будних дня и 3 часа в выходные.\nУверенность: 3 из 10. Я пока теряюсь, когда собеседник задаёт неожиданный вопрос.\nПоддержка: хочу разобрать первые формулировки с наставником.',
+    steps: [
+      'Подумай о ближайшем месяце, а не об идеальной жизни через несколько лет. Выбери одно главное изменение или навык.',
+      'Посмотри на реальную неделю: работу, семью, отдых. Запиши посильное время, которое можно повторять без гонки.',
+      'Оцени текущую уверенность в знакомствах и разговорах о деятельности от 0 до 10 и объясни оценку одной фразой.',
+      'При желании укажи, какая поддержка наставника поможет. Затем сохрани ответ и пройди самопроверку.'
+    ],
+    fields: [
+      { id: 'goal', label: '1. Что хочешь изменить или чему научиться за ближайший месяц?', placeholder: 'Например: хочу спокойно рассказывать о своей деятельности…', hint: 'Одно конкретное изменение или навык. Не нужно обещать себе доход или определённое число людей.', minLength: 25, rows: 4 },
+      { id: 'time', label: '2. Сколько времени реально получается выделять?', placeholder: 'Например: 30 минут в будни и 2 часа в выходной…', hint: 'Укажи часы в неделю и, если возможно, удобные дни.', minLength: 8, rows: 3 },
+      { id: 'selfAssessment', label: '3. Твоя уверенность сейчас — от 0 до 10. Почему?', placeholder: 'Например: 4 из 10, потому что пока трудно начать разговор…', hint: 'Здесь нет правильной или неправильной оценки. Это точка отсчёта.', minLength: 10, rows: 3 },
+      { id: 'support', label: '4. Какая поддержка поможет? Необязательно', placeholder: 'Например: разобрать мой первый текст с наставником…', hint: 'Можно оставить поле пустым.', minLength: 0, rows: 2 }
+    ],
+    checks: [
+      'В цели есть понятное изменение или навык, а не обещание дохода.',
+      'Я указала(а) реально доступное время или ритм.',
+      'Я записала(а) стартовую самооценку и её причину.'
+    ],
+    prompt: 'Ты — спокойный наставник новичка. Помоги сформулировать личную цель на ближайший месяц и посильный учебный ритм. Не обещай доход, клиентов, партнёров или коммерческий результат. Не придумывай за меня мотивы и обстоятельства. Если формулировка слишком общая, задай не более трёх уточняющих вопросов. Сохрани мой обычный язык.\n\nЧто хочу изменить или чему научиться: [вставь свой ответ]\nДоступное время: [вставь свой ответ]\nУверенность сейчас и почему: [вставь свой ответ]\nНужная поддержка: [вставь ответ или пропусти]\n\nВерни: 1) аккуратную редакцию моих ответов; 2) одно маленькое действие на завтра, которое займёт до 15 минут.',
+    noAI: [
+      'Напиши цель своими словами, не стараясь сделать красиво.',
+      'Подчеркни конкретный навык или изменение. Если их нет, ответь: «Что я хочу уметь через месяц?»',
+      'Сверь время с календарём и уменьши его, если план вызывает напряжение.',
+      'Отдельно запиши оценку уверенности и одну причину. Красивый итоговый текст не требуется.'
+    ],
+    bonus: {
+      title: 'Одно маленькое действие',
+      task: 'Запиши действие на завтра, которое займёт 10–15 минут и приблизит тебя к цели. Например: прочитать своё представление вслух три раза и поправить одну неудобную фразу.',
+      placeholder: 'Завтра я…',
+      minLength: 20
+    }
+  },
+  {
+    day: 2,
+    slug: 'first-ai-result',
+    title: 'Первая подсказка нейросети — без потери своего голоса',
+    shortTitle: 'Нейросеть и доработка',
+    duration: '30–40 минут',
+    result: 'Собственный черновик, первый полученный результат и исправленный текст',
+    goal: 'Научиться использовать бесплатную внешнюю нейросеть как помощника-редактора: давать понятную задачу, не передавать лишние данные и не публиковать ответ без своей проверки.',
+    theory: [
+      'Нейросеть не знает твою жизнь и не должна выдумывать опыт. Чем яснее исходный черновик и задача, тем полезнее редактура.',
+      'Первый ответ нейросети — не готовая истина, а черновик. Убери общие фразы, незнакомые слова, выдуманные факты и всё, что ты не готова сказать сама.',
+      'Не вставляй во внешний сервис имена и контакты других людей, чужие переписки, адреса, документы, сведения о здоровье и другие личные подробности. Для учебного задания достаточно обезличенного текста.',
+      'Можно пройти урок полностью без нейросети. Ниже есть самостоятельный путь; основная звезда одинакова для обоих вариантов.'
+    ],
+    example: 'Собственный черновик: «Я консультант Coral Club. Рассказываю о компании и помогаю новичку понять первые шаги».\nПервый результат нейросети: «Я эксперт по трансформации жизни и помогаю раскрыть безграничный потенциал».\nИсправленный вариант: «Я консультант Coral Club. Помогаю человеку спокойно разобраться, с чего начать знакомство с компанией, и отвечаю на вопросы о первых шагах».\nЧто изменено: убрала неподтверждённый статус «эксперт» и громкие обещания, вернула понятные слова.',
+    steps: [
+      'Напиши собственный черновик короткого представления: кто ты и с чем помогаешь разобраться на первом этапе. Не стремись сразу сделать идеально.',
+      'Если используешь нейросеть, скопируй готовый промпт из урока в доступный тебе бесплатный сервис. Вставь только обезличенный учебный текст.',
+      'Сохрани первый полученный вариант отдельно. Не заменяй им собственный черновик.',
+      'Сделай финальную редакцию: оставь правдивые факты, убери давление, обещания дохода и лечебного эффекта, замени чужие слова своими.',
+      'Запиши, что именно изменила. Если работаешь без нейросети, поле её результата оставь пустым и выполни самостоятельную редактуру.'
+    ],
+    fields: [
+      { id: 'source', label: '1. Твой собственный черновик', placeholder: 'Например: я консультант Coral Club, помогаю новичку понять…', hint: 'Напиши сама до обращения к нейросети. Без личных данных других людей.', minLength: 20, rows: 4 },
+      { id: 'received', label: '2. Первый ответ нейросети. Если работаешь без неё — оставь пустым', placeholder: 'Вставь сюда первый полученный вариант, если он есть…', hint: 'Он нужен для сравнения, а не для публикации без проверки.', minLength: 0, rows: 4 },
+      { id: 'final', label: '3. Исправленный тобой вариант', placeholder: 'Оставь только то, что правдиво и звучит как ты…', hint: 'Финальный текст должен быть понятен без обещаний результата и громких статусов.', minLength: 20, rows: 4 },
+      { id: 'changes', label: '4. Что именно ты изменила и почему?', placeholder: 'Например: убрала общие слова и добавила конкретное действие…', hint: 'Достаточно одной-двух фраз.', minLength: 10, rows: 3 }
+    ],
+    checks: [
+      'Финальный текст правдив и написан словами, которые я готова использовать.',
+      'Я могу объяснить хотя бы одну свою правку.',
+      'В тексте нет чужих личных данных, обещаний дохода, клиентов или лечебного эффекта.'
+    ],
+    prompt: 'Ты — редактор, а не автор моей биографии. Отредактируй моё короткое представление. Сохрани только подтверждённые мной факты и мой спокойный тон. Не присваивай статус эксперта, не выдумывай стаж, результаты и личные истории. Не добавляй обещания дохода, клиентов, партнёров, лечения или гарантированного эффекта. Не используй пафос и давление.\n\nМой черновик: [вставь собственный обезличенный текст]\n\nСначала верни один вариант редактуры длиной до 70 слов. Затем отдельным списком укажи до трёх правок, которые предлагаешь, и почему. Не продолжай текст за меня и не добавляй призыв покупать.',
+    noAI: [
+      'Прочитай собственный черновик вслух. Отметь слова, которые ты обычно не произносишь.',
+      'Замени общие формулировки конкретным действием: не «помогаю изменить жизнь», а «помогаю разобраться, с чего начать».',
+      'Проверь каждый факт: можешь ли ты подтвердить его собственным опытом?',
+      'Перепиши текст в финальное поле и запиши, что изменила. Первый черновик останется сохранён отдельно.'
+    ],
+    bonus: {
+      title: 'Проверка своим голосом',
+      task: 'Прочитай финальный вариант вслух три раза. Запиши, какая фраза всё ещё звучит неестественно, и предложи её более простую замену. Камеру включать не нужно.',
+      placeholder: 'Мне неудобна фраза… Заменю её на…',
+      minLength: 20
+    }
+  },
+  {
+    day: 3,
+    slug: 'personal-positioning',
+    title: 'Позиционирование: кто ты, с кем работаешь и чем полезна',
+    shortTitle: 'Личное позиционирование',
+    duration: '35–45 минут',
+    result: 'Черновик личного позиционирования на 3–5 предложений',
+    goal: 'Собрать честное представление о себе без громких титулов: с кем хочешь работать, какой личный опыт и качества можешь использовать и какой первый шаг предлагаешь человеку.',
+    theory: [
+      'Позиционирование — это не красивый титул в шапке профиля. Это понятный ответ на три вопроса: кто ты, для кого твоя работа и с чем ты помогаешь разобраться.',
+      'Личные качества и опыт важнее обещаний. Можно сказать «мне важно сначала понять запрос», если это действительно твой подход. Нельзя придумывать стаж, квалификацию и результаты.',
+      'Узкая аудитория не означает запрет общаться с остальными. Она помогает писать понятнее. Например: «женщины, которые хотят освоить новую деятельность, но теряются среди множества задач».',
+      'Этот черновик пригодится для рассказов о себе на пятом дне и последующей проверки наставника. Сейчас макет ничего не отправляет.'
+    ],
+    example: 'Аудитория: женщины, которые начинают деятельность в Coral Club и не понимают, как выстроить первые шаги без суеты.\nЛичные факты и качества: я консультант компании; умею объяснять пошагово; самой важно работать без давления.\nПомощь на первом этапе: помогаю разобраться в стартовых действиях и выбрать посильный ритм.\nПозиционирование: «Я Анна, консультант Coral Club. Помогаю новичкам разобраться, с чего начать деятельность и как выстроить первые шаги без суеты. Мне близок спокойный подход: сначала понять человека и его возможности, затем предложить следующий шаг. Объясняю последовательно и остаюсь на связи для вопросов».',
+    steps: [
+      'Опиши одну основную группу людей и её ситуацию. Не собирай личные данные реальных знакомых — речь о портрете аудитории.',
+      'Запиши минимум три правдивых факта, качества или элемента опыта. Не нужно называть себя экспертом.',
+      'Сформулируй помощь на первом этапе через понятное действие: объяснить, разобраться, составить план, потренироваться.',
+      'Собери черновик на 3–5 предложений по образцу: кто ты → с кем работаешь → с чем помогаешь → какой подход используешь.',
+      'Прочитай текст вслух и оставь только то, что готова повторить в живом разговоре.'
+    ],
+    fields: [
+      { id: 'audience', label: '1. С кем ты хочешь работать? В какой ситуации этот человек?', placeholder: 'Например: женщины, которые начинают новую деятельность и не знают последовательность действий…', hint: 'Опиши ситуацию и потребность, не имена реальных людей.', minLength: 20, rows: 4 },
+      { id: 'facts', label: '2. Три правдивых факта, качества или элемента твоего опыта', placeholder: 'Например: консультант компании; умею объяснять по шагам; важно работать без давления…', hint: 'Только то, что можешь подтвердить. Должности и стаж не выдумываем.', minLength: 20, rows: 4 },
+      { id: 'help', label: '3. С чем ты помогаешь разобраться на первом этапе?', placeholder: 'Например: понять стартовые действия и выбрать посильный ритм…', hint: 'Опиши процесс или действие, а не гарантированный результат.', minLength: 20, rows: 3 },
+      { id: 'positioning', label: '4. Черновик позиционирования — 3–5 предложений', placeholder: 'Я… Помогаю… Мне важно… На первом этапе…', hint: 'Кто ты → для кого → с чем помогаешь → как работаешь.', minLength: 60, rows: 7 }
+    ],
+    checks: [
+      'Понятно, для какой аудитории и ситуации написан текст.',
+      'Все факты, качества и подходы правдивы — без выдуманного опыта и статусов.',
+      'В тексте есть конкретная помощь на первом этапе.',
+      'Нет обещаний дохода, клиентов, партнёров, лечения или гарантированного результата.'
+    ],
+    prompt: 'Ты — редактор личного позиционирования новичка в сетевом бизнесе. Собери из моих ответов спокойный текст на 3–5 предложений: кто я, с кем работаю, с чем помогаю разобраться на первом этапе и какой подход использую. Не придумывай факты, стаж, квалификацию, личные истории и статус эксперта. Не обещай доход, клиентов, партнёров, лечебный эффект или гарантированный результат. Не используй пафос, манипуляции и давление.\n\nМоя аудитория и её ситуация: [вставь ответ]\nМои правдивые факты и качества: [вставь ответ]\nС чем помогаю: [вставь ответ]\nМой черновик: [вставь ответ]\n\nВерни: 1) редакцию текста; 2) одну фразу, которую стоит упростить; 3) один вопрос ко мне, если для точности не хватает факта. Если фактов недостаточно, не дописывай их сам.',
+    noAI: [
+      'Напиши четыре отдельные фразы: «Я…», «Я помогаю…», «Мне важно…», «На первом этапе…».',
+      'Объедини их в один текст и убери повторы.',
+      'Подчеркни все громкие слова. Замени их конкретным действием или убери.',
+      'Прочитай вслух. Если фразу трудно произнести естественно, раздели её на две короткие.'
+    ],
+    bonus: {
+      title: 'Разговорная версия',
+      task: 'Сократи своё позиционирование до двух фраз, которые можно сказать при знакомстве. Запиши этот вариант и отметь, что пришлось убрать.',
+      placeholder: 'При знакомстве я скажу… Из полного текста убрала…',
+      minLength: 20
+    }
+  }
+];
+
+if (typeof module !== 'undefined' && module.exports) module.exports = START_LESSONS;
+
+</script>
+<script>
+const chat = document.querySelector('#chat');
+const bar = document.querySelector('#bar');
+const progressText = document.querySelector('#progressText');
+const STORAGE_KEY = 'start-bez-haosa-demo';
+const VALID_STEPS = ['welcome', 'route', 'lesson', 'check', 'star', 'materials'];
+
+function blankData() {
+  return { version: 2, step: 'welcome', currentDay: 1, answers: {}, results: {}, mainStars: {}, bonusStars: {}, bonusAnswers: {}, completionDates: {}, previewDate: null };
 }
-function escapeHtml(value){const d=document.createElement('div');d.textContent=value||'';return d.innerHTML}
-document.querySelector('#restart').onclick=()=>{if(confirm('Очистить только этот учебный результат и начать заново?')){try{localStorage.removeItem('start-bez-haosa-demo')}catch{}data={};step='welcome';render()}};
+function loadData() {
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return blankData(); }
+  if (raw.version === 2) {
+    const clean = blankData();
+    for (const key of ['answers', 'results', 'mainStars', 'bonusStars', 'bonusAnswers', 'completionDates']) {
+      if (raw[key] && typeof raw[key] === 'object' && !Array.isArray(raw[key])) clean[key] = raw[key];
+    }
+    clean.step = VALID_STEPS.includes(raw.step) ? raw.step : 'welcome';
+    clean.currentDay = START_LESSONS.some((lesson) => lesson.day === raw.currentDay) ? raw.currentDay : 1;
+    clean.previewDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.previewDate || '') ? raw.previewDate : null;
+    return clean;
+  }
+  const migrated = blankData();
+  if (typeof raw.answer === 'string' && raw.answer) {
+    migrated.answers['1'] = { goal: raw.answer, time: '', selfAssessment: '', support: '' };
+    migrated.step = 'lesson';
+  }
+  return migrated;
+}
+let data = loadData();
+let step = data.step;
+
+function save() {
+  data.step = step;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch { /* Макет продолжает работать без постоянного хранилища. */ }
+}
+function escapeHtml(value) {
+  const element = document.createElement('div');
+  element.textContent = value == null ? '' : String(value);
+  return element.innerHTML;
+}
+function text(value) { return escapeHtml(value).replace(/\n/g, '<br>'); }
+function message(html) { return `<div class="message">${html}</div>`; }
+function getLesson(day = data.currentDay) { return START_LESSONS.find((lesson) => lesson.day === Number(day)); }
+function isCompleted(day) { return data.mainStars[String(day)] === true; }
+function totalStars() { return START_LESSONS.reduce((sum, lesson) => sum + (isCompleted(lesson.day) ? 1 : 0) + (data.bonusStars[String(lesson.day)] === true ? 1 : 0), 0); }
+function status() {
+  const stars = totalStars();
+  if (stars >= 27) return 'Мастер старта';
+  if (stars >= 21) return 'Стратег';
+  if (stars >= 13) return 'Практик';
+  if (stars >= 6) return 'Исследователь';
+  return 'Новичок';
+}
+function localISODate(date = new Date()) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+function currentDate() { return data.previewDate || localISODate(); }
+function addDays(iso) {
+  const date = new Date(`${iso}T12:00:00`);
+  date.setDate(date.getDate() + 1);
+  return localISODate(date);
+}
+function canOpen(day) {
+  if (day === 1 || isCompleted(day)) return true;
+  const previousDate = data.completionDates[String(day - 1)];
+  return isCompleted(day - 1) && Boolean(previousDate) && currentDate() > previousDate;
+}
+function progress(label) {
+  const stars = totalStars();
+  progressText.textContent = `${label} · ${stars} ★`;
+  bar.style.width = `${Math.max(4, Math.min(100, stars / 28 * 100))}%`;
+}
+function setStep(next, day = data.currentDay) {
+  step = next;
+  data.currentDay = Number(day);
+  save();
+  render();
+}
+function getDraft(lesson) {
+  const key = String(lesson.day);
+  if (!data.answers[key] || typeof data.answers[key] !== 'object') data.answers[key] = { ...(data.results[key] || {}) };
+  return data.answers[key];
+}
+function materialHtml(lesson) {
+  const result = data.results[String(lesson.day)] || {};
+  return `<article class="material" id="material-${lesson.day}"><div class="lesson-kicker">День ${lesson.day} · обязательный результат</div><h3>${escapeHtml(lesson.shortTitle)}</h3>${lesson.fields.map((field) => {
+    const value = typeof result[field.id] === 'string' ? result[field.id] : '';
+    if (!value && field.minLength === 0) return '';
+    return `<div class="material-field"><strong>${escapeHtml(field.label)}</strong><p>${text(value || 'Не заполнено')}</p></div>`;
+  }).join('')}<button class="secondary edit-material" data-day="${lesson.day}" type="button">Изменить материал дня ${lesson.day}</button></article>`;
+}
+function nextLessonHtml(lesson) {
+  if (lesson.day >= START_LESSONS.length) {
+    return message('<strong>Первые три урока пройдены.</strong><br>Следующий этап — ручной содержательный тест: проверить, всё ли понятно новичку без подсказок разработчика. Дни 4–14 в этот макет пока не добавлены.');
+  }
+  if (canOpen(lesson.day + 1)) {
+    return `<div class="actions"><button class="primary" id="nextLesson" type="button">Перейти ко дню ${lesson.day + 1} →</button></div>`;
+  }
+  const nextDate = addDays(data.completionDates[String(lesson.day)] || currentDate());
+  return message(`День ${lesson.day + 1} откроется <strong>не раньше ${escapeHtml(nextDate.split('-').reverse().join('.'))}</strong>. При возврате после перерыва прогресс сохранится, но уроки не откроются пачкой.`) + `<div class="demo-control"><strong>Проверка календаря макета</strong><p>Эта кнопка нужна только для демонстрации: она передвинет учебную дату на один день. В рабочем боте такой кнопки у участника не будет.</p><button class="secondary" id="advanceDay" type="button">В макете: наступил следующий день</button></div>`;
+}
+
+function renderWelcome() {
+  progress('Старт');
+  const started = Object.keys(data.answers).length > 0 || totalStars() > 0;
+  chat.innerHTML = message('<strong>Здравствуй!</strong><br>Здесь один короткий урок в день и один практический результат. Можно остановиться и вернуться: черновики и готовые материалы останутся в этом браузере.') + message('Сейчас доступны <strong>три полных урока</strong>. Они помогут проверить программу до разработки остальных дней и живого Telegram-бота.') + `<div class="actions"><button class="primary" id="begin" type="button">${started ? 'Продолжить маршрут' : 'Начать с дня 1'} →</button><button class="secondary" id="showRoute" type="button">Посмотреть маршрут</button></div>`;
+  document.querySelector('#begin').onclick = () => {
+    const next = START_LESSONS.find((lesson) => !isCompleted(lesson.day));
+    if (!started) setStep('lesson', 1);
+    else if (next && canOpen(next.day)) setStep('lesson', next.day);
+    else setStep('route');
+  };
+  document.querySelector('#showRoute').onclick = () => setStep('route');
+}
+
+function renderRoute() {
+  progress('Маршрут 1–3');
+  const cards = START_LESSONS.map((lesson) => {
+    const done = isCompleted(lesson.day);
+    const available = canOpen(lesson.day);
+    const state = done ? 'Выполнено' : available ? 'Доступно' : 'Откроется на следующий день';
+    const action = done ? `<button class="secondary open-material" data-day="${lesson.day}" type="button">Открыть материал</button>` : available ? `<button class="primary open-lesson" data-day="${lesson.day}" type="button">${data.answers[String(lesson.day)] ? 'Продолжить' : 'Начать'} день ${lesson.day} →</button>` : '';
+    return `<article class="route-card ${done ? 'done' : ''} ${!available ? 'locked' : ''}"><span class="status-pill">День ${lesson.day} · ${state}</span><h3>${escapeHtml(lesson.title)}</h3><p>${escapeHtml(lesson.duration)}<br>${escapeHtml(lesson.result)}</p>${action}</article>`;
+  }).join('');
+  const preview = data.previewDate ? message(`<strong>Учебная дата макета: ${escapeHtml(currentDate().split('-').reverse().join('.'))}</strong><br>Она используется только для проверки ежедневного открытия.`) : '';
+  chat.innerHTML = message('<strong>Твой маршрут</strong><br>Звёзды начисляются за учебные результаты, а не за продажи, закупки или доход.') + preview + cards + message(`Всего: <strong>${totalStars()} из 28 звёзд</strong> · Статус: <strong>${status()}</strong>. Сейчас можно получить до 6 звёзд за первые три урока.`);
+  document.querySelectorAll('.open-lesson').forEach((button) => { button.onclick = () => setStep('lesson', button.dataset.day); });
+  document.querySelectorAll('.open-material').forEach((button) => { button.onclick = () => { data.currentDay = Number(button.dataset.day); setStep('materials'); setTimeout(() => document.querySelector(`#material-${button.dataset.day}`)?.scrollIntoView({ block: 'center' }), 0); }; });
+}
+
+function renderLesson() {
+  const lesson = getLesson();
+  if (!lesson) return setStep('route');
+  if (!canOpen(lesson.day)) return setStep('route');
+  progress(`День ${lesson.day}`);
+  const draft = getDraft(lesson);
+  chat.innerHTML = `<div class="message"><div class="lesson-kicker">День ${lesson.day} · ${escapeHtml(lesson.duration)}</div><h2 class="lesson-title">${escapeHtml(lesson.title)}</h2><div class="meta">Результат: ${escapeHtml(lesson.result)}</div></div>` +
+    message(`<strong>Зачем это</strong><br>${escapeHtml(lesson.goal)}`) +
+    message(`<strong>Коротко о главном</strong>${lesson.theory.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}`) +
+    `<details><summary>Посмотреть пример</summary><div class="details-body example">${text(lesson.example)}</div></details>` +
+    message(`<strong>Твоё задание</strong><ol>${lesson.steps.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol>`) +
+    `<form id="lessonForm" novalidate>${lesson.fields.map((field) => `<div class="field"><label for="field-${field.id}">${escapeHtml(field.label)}</label><div class="hint">${escapeHtml(field.hint)}</div><textarea id="field-${field.id}" data-field="${field.id}" rows="${field.rows}" placeholder="${escapeHtml(field.placeholder)}"></textarea></div>`).join('')}<div id="error" class="error" role="alert"></div><div class="actions"><button class="primary" type="submit">${isCompleted(lesson.day) ? 'Сохранить обновлённый материал' : 'Сохранить и перейти к самопроверке'}</button><button class="secondary" id="toRoute" type="button">Вернуться к маршруту</button></div><div class="draft-status">Черновик сохраняется при вводе только в этом браузере.</div></form>` +
+    `<details id="promptDetails"><summary>Готовый промпт для нейросети</summary><div class="details-body"><p class="hint">Ничего не отправляется автоматически. Скопируй текст, замени квадратные скобки своим обезличенным ответом и проверь результат.</p><pre id="promptText">${escapeHtml(lesson.prompt)}</pre><button class="secondary" id="copyPrompt" type="button">Скопировать промпт</button><div id="copyStatus" class="hint" role="status"></div></div></details>` +
+    `<details><summary>Как выполнить без нейросети</summary><div class="details-body"><ol>${lesson.noAI.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol></div></details>`;
+  lesson.fields.forEach((field) => {
+    const area = document.querySelector(`#field-${field.id}`);
+    area.value = typeof draft[field.id] === 'string' ? draft[field.id] : '';
+    area.oninput = () => { draft[field.id] = area.value; save(); };
+  });
+  document.querySelector('#toRoute').onclick = () => setStep('route');
+  document.querySelector('#copyPrompt').onclick = (event) => copyPrompt(lesson.prompt, event.currentTarget);
+  document.querySelector('#lessonForm').onsubmit = (event) => {
+    event.preventDefault();
+    lesson.fields.forEach((field) => { draft[field.id] = document.querySelector(`#field-${field.id}`).value.trim(); });
+    save();
+    const invalid = lesson.fields.find((field) => (draft[field.id] || '').length < field.minLength);
+    if (invalid) {
+      const number = lesson.fields.indexOf(invalid) + 1;
+      document.querySelector('#error').textContent = `Дополни поле ${number}: нужно не меньше ${invalid.minLength} символов. Черновик уже сохранён.`;
+      document.querySelector(`#field-${invalid.id}`).focus();
+      return;
+    }
+    setStep('check', lesson.day);
+  };
+}
+
+async function copyPrompt(prompt, button) {
+  let copied = false;
+  try { await navigator.clipboard.writeText(prompt); copied = true; } catch {
+    const temporary = document.createElement('textarea');
+    temporary.value = prompt;
+    temporary.style.position = 'fixed';
+    temporary.style.opacity = '0';
+    document.body.appendChild(temporary);
+    temporary.select();
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
+    temporary.remove();
+  }
+  document.querySelector('#copyStatus').textContent = copied ? 'Промпт скопирован. Теперь его можно вставить в выбранный сервис.' : 'Не получилось скопировать автоматически. Выдели текст промпта вручную.';
+  if (copied) button.textContent = 'Промпт скопирован';
+}
+
+function renderCheck() {
+  const lesson = getLesson();
+  if (!lesson) return setStep('route');
+  const draft = getDraft(lesson);
+  progress(`День ${lesson.day} · проверка`);
+  chat.innerHTML = message('<strong>Проверь результат перед сохранением</strong><br>Звезда начисляется за выполненное задание, а не за идеально красивый текст.') +
+    `<div class="checks">${lesson.checks.map((check, index) => `<label><input type="checkbox" id="check-${index}"><span>${escapeHtml(check)}</span></label>`).join('')}</div><div id="error" class="error" role="alert"></div><div class="actions"><button class="primary" id="confirm" type="button">Подтвердить выполнение</button><button class="secondary" id="edit" type="button">Вернуться и дополнить</button></div>` +
+    `<details><summary>Посмотреть мой ответ</summary><div class="details-body">${lesson.fields.map((field) => `<div class="material-field"><strong>${escapeHtml(field.label)}</strong><p>${text(draft[field.id] || 'Не заполнено')}</p></div>`).join('')}</div></details>`;
+  document.querySelector('#edit').onclick = () => setStep('lesson', lesson.day);
+  document.querySelector('#confirm').onclick = () => {
+    const missing = lesson.checks.findIndex((check, index) => !document.querySelector(`#check-${index}`).checked);
+    if (missing !== -1) {
+      document.querySelector('#error').textContent = 'Отметь каждый пункт или вернись к ответу и дополни его.';
+      document.querySelector(`#check-${missing}`).focus();
+      return;
+    }
+    const key = String(lesson.day);
+    data.results[key] = { ...draft };
+    if (!isCompleted(lesson.day)) {
+      data.mainStars[key] = true;
+      data.completionDates[key] = currentDate();
+    }
+    setStep('star', lesson.day);
+  };
+}
+
+function renderStar() {
+  const lesson = getLesson();
+  if (!lesson || !isCompleted(lesson.day)) return setStep('route');
+  progress(`День ${lesson.day} · готово`);
+  const bonusDone = data.bonusStars[String(lesson.day)] === true;
+  const bonusText = data.bonusAnswers[String(lesson.day)] || '';
+  const bonus = bonusDone ? message(`<strong>Дополнительная звезда получена.</strong><br>${escapeHtml(lesson.bonus.title)}<div class="material">${text(bonusText)}</div>`) : `<details class="bonus"><summary>Дополнительная тренировка · +1 звезда</summary><div class="details-body"><strong>${escapeHtml(lesson.bonus.title)}</strong><p>${escapeHtml(lesson.bonus.task)}</p><label for="bonusAnswer">Твой результат</label><textarea id="bonusAnswer" rows="4" placeholder="${escapeHtml(lesson.bonus.placeholder)}"></textarea><div id="bonusError" class="error" role="alert"></div><button class="secondary" id="bonusSubmit" type="button">Сохранить дополнительную тренировку</button><p class="hint">Это необязательно. Основной урок уже выполнен.</p></div></details>`;
+  chat.innerHTML = `<div class="star"><div class="star-mark">★</div><h2>День ${lesson.day} выполнен</h2><p>Основной результат сохранён: 1 звезда.<br>Всего: <strong>${totalStars()} из 28</strong> · Статус: <strong>${status()}</strong></p></div>` + bonus + nextLessonHtml(lesson) + `<div class="actions"><button class="secondary" id="materials" type="button">Открыть «Мои материалы»</button><button class="text-button" id="route" type="button">Вернуться к маршруту</button></div>`;
+  if (!bonusDone) {
+    const area = document.querySelector('#bonusAnswer');
+    area.value = bonusText;
+    area.oninput = () => { data.bonusAnswers[String(lesson.day)] = area.value; save(); };
+    document.querySelector('#bonusSubmit').onclick = () => {
+      const value = area.value.trim();
+      data.bonusAnswers[String(lesson.day)] = value;
+      if (value.length < lesson.bonus.minLength) {
+        document.querySelector('#bonusError').textContent = `Запиши чуть подробнее — минимум ${lesson.bonus.minLength} символов. Черновик сохранён.`;
+        save();
+        return;
+      }
+      data.bonusStars[String(lesson.day)] = true;
+      render();
+    };
+  }
+  const next = document.querySelector('#nextLesson');
+  if (next) next.onclick = () => setStep('lesson', lesson.day + 1);
+  const advance = document.querySelector('#advanceDay');
+  if (advance) advance.onclick = () => { data.previewDate = addDays(currentDate()); render(); };
+  document.querySelector('#materials').onclick = () => setStep('materials');
+  document.querySelector('#route').onclick = () => setStep('route');
+}
+
+function renderMaterials() {
+  progress('Мои материалы');
+  const completed = START_LESSONS.filter((lesson) => isCompleted(lesson.day));
+  chat.innerHTML = message('<strong>Мои материалы</strong><br>Здесь актуальные версии обязательных результатов. Редактирование не добавляет повторную звезду.') +
+    (completed.length ? completed.map(materialHtml).join('') : '<div class="empty"><div class="empty-mark">○</div>Здесь появятся твои результаты после самопроверки первого урока.</div>') +
+    message('В рабочей версии здесь будут все 14 результатов и выгрузка одним документом. В этом макете сохраняются только первые три урока.') +
+    `<div class="actions"><button class="primary" id="backRoute" type="button">Вернуться к маршруту</button></div>`;
+  document.querySelectorAll('.edit-material').forEach((button) => { button.onclick = () => setStep('lesson', button.dataset.day); });
+  document.querySelector('#backRoute').onclick = () => setStep('route');
+}
+
+function render() {
+  save();
+  chat.innerHTML = '';
+  if (step === 'welcome') renderWelcome();
+  else if (step === 'route') renderRoute();
+  else if (step === 'lesson') renderLesson();
+  else if (step === 'check') renderCheck();
+  else if (step === 'star') renderStar();
+  else if (step === 'materials') renderMaterials();
+  else { step = 'welcome'; renderWelcome(); }
+  save();
+}
+
+document.querySelector('#navRoute').onclick = () => setStep('route');
+document.querySelector('#navMaterials').onclick = () => setStep('materials');
+document.querySelector('#restart').onclick = () => {
+  if (confirm('Очистить все черновики, звёзды и материалы этого учебного макета в текущем браузере?')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* noop */ }
+    data = blankData();
+    step = 'welcome';
+    render();
+  }
+};
 render();
+
 </script>
 </body>
 </html>
