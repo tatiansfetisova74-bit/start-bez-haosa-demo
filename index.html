@@ -123,6 +123,26 @@ details pre{font-size:15px;line-height:1.65;padding:15px;border:1.5px solid #c9c
 }
 @media(max-width:380px){.page{padding-left:8px;padding-right:8px}.brand h1{font-size:22px}.prototype{font-size:12px;max-width:128px}.bot-status{font-size:13px}.chat{padding:11px}.message{padding:16px 14px}.lesson-title{font-size:25px}}
 
+/* Вступление и сохранение без внезапного ухода из урока. */
+.welcome-route,.star-rules{border-top:5px solid var(--coral)}
+.welcome-step,.star-rule{display:flex;align-items:flex-start;gap:13px;margin:17px 0}
+.welcome-step>span{display:grid;place-items:center;flex:none;width:45px;height:45px;border-radius:50%;background:var(--ink);color:var(--white);font:700 17px Verdana,sans-serif}
+.welcome-step p,.star-rule p{margin:0}
+.star-rule{padding:12px;border:1.5px solid #d8b76d;border-radius:12px;background:#fff9e9}
+.star-rule>b{font-size:30px;line-height:1;color:#c48716}
+.save-status{margin-top:14px;padding:15px;border:2px solid #65967a;border-radius:13px;background:#edf6ef;font-size:16px;line-height:1.6}
+#saveStatus{scroll-margin-top:20px}
+.star-pending{border-style:dashed;background:#fffdf8}
+.claim-star{text-align:center;font-size:18px;min-height:58px;background:#d98a21;border-color:#b76c0c;box-shadow:0 7px 20px #c4871635}
+.replay-star{width:100%;text-align:center;margin-top:15px;background:#fffdf8}
+.star .hint{margin-top:10px}
+.star-toast{top:32%;min-width:min(310px,calc(100vw - 36px));padding:20px 22px;pointer-events:auto;box-shadow:0 0 0 9999px #253d3720,0 15px 50px #253d3750;animation:toast-stay 6s ease forwards}
+.star-toast strong{font-size:24px;color:var(--white)}
+.star-toast .toast-close{grid-column:1/3;margin-top:8px;padding:10px 14px;border:1px solid #fffdf888;border-radius:10px;background:var(--white);color:var(--ink);font:700 14px Verdana,sans-serif;text-align:center}
+.confetti-piece{width:12px;height:20px;top:32%;box-shadow:0 1px 2px #253d3720}
+@keyframes toast-stay{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}8%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(.97)}}
+@media(max-width:780px){.welcome-step,.star-rule{gap:10px}.welcome-step>span{width:40px;height:40px;font-size:15px}.star-toast{top:30%;min-width:min(285px,calc(100vw - 32px));padding:18px}.star-toast strong{font-size:22px}.save-status{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -175,7 +195,7 @@ const START_LESSONS = [
     ],
     fields: [
       { id: 'goal', label: '1. Что хочешь изменить или чему научиться за ближайший месяц?', placeholder: 'Например: хочу спокойно рассказывать о своей деятельности…', hint: 'Одно конкретное изменение или навык. Не нужно обещать себе доход или определённое число людей.', minLength: 25, rows: 4 },
-      { id: 'time', label: '2. Сколько времени реально получается выделять?', placeholder: 'Например: 30 минут в будни и 2 часа в выходной…', hint: 'Укажи часы в неделю и, если возможно, удобные дни.', minLength: 8, rows: 3 },
+      { id: 'time', label: '2. Сколько времени реально получается выделять?', placeholder: 'Например: немного, 15 минут по вечерам; или: час в будни и 2 часа в выходной…', hint: 'Ответь любым удобным количеством слов. Можно просто: «полчаса в день» или «пока не знаю».', minLength: 0, rows: 3 },
       { id: 'selfAssessment', label: '3. Твоя уверенность сейчас — от 0 до 10. Почему?', placeholder: 'Например: 4 из 10, пока трудно начать разговор…', hint: 'Можно ответить совсем коротко. Это просто точка отсчёта.', minLength: 1, rows: 2 },
       { id: 'support', label: '4. Какая поддержка поможет? Необязательно', placeholder: 'Например: разобрать мой первый текст с наставником…', hint: 'Можно оставить поле пустым.', minLength: 0, rows: 2 }
     ],
@@ -184,13 +204,8 @@ const START_LESSONS = [
       'Я указала(а) реально доступное время или ритм.',
       'Я записала(а) стартовую самооценку и её причину.'
     ],
-    prompt: 'Ты — спокойный наставник новичка. Помоги сформулировать личную цель на ближайший месяц и посильный учебный ритм. Не обещай доход, клиентов, партнёров или коммерческий результат. Не придумывай за меня мотивы и обстоятельства. Если формулировка слишком общая, задай не более трёх уточняющих вопросов. Сохрани мой обычный язык.\n\nЧто хочу изменить или чему научиться: [вставь свой ответ]\nДоступное время: [вставь свой ответ]\nУверенность сейчас и почему: [вставь свой ответ]\nНужная поддержка: [вставь ответ или пропусти]\n\nВерни: 1) аккуратную редакцию моих ответов; 2) одно маленькое действие на завтра, которое займёт до 15 минут.',
-    noAI: [
-      'Напиши цель своими словами, не стараясь сделать красиво.',
-      'Подчеркни конкретный навык или изменение. Если их нет, ответь: «Что я хочу уметь через месяц?»',
-      'Сверь время с календарём и уменьши его, если план вызывает напряжение.',
-      'Отдельно запиши оценку уверенности и одну причину. Красивый итоговый текст не требуется.'
-    ],
+    prompt: null,
+    noAI: null,
     bonus: {
       title: 'Одно маленькое действие',
       task: 'Запиши действие на завтра, которое займёт 10–15 минут и приблизит тебя к цели. Например: прочитать своё представление вслух три раза и поправить одну неудобную фразу.',
@@ -333,9 +348,10 @@ const progressText = document.querySelector('#progressText');
 const STORAGE_KEY = 'start-bez-haosa-demo';
 const DEMO_OPEN_ALL_LESSONS = true;
 const VALID_STEPS = ['welcome', 'route', 'lesson', 'check', 'star', 'materials'];
+let celebrationTimer = null;
 
 function blankData() {
-  return { version: 2, step: 'welcome', currentDay: 1, answers: {}, results: {}, mainStars: {}, bonusStars: {}, bonusAnswers: {}, completionDates: {}, previewDate: null };
+  return { version: 2, step: 'welcome', currentDay: 1, answers: {}, results: {}, mainStars: {}, bonusStars: {}, bonusAnswers: {}, completionDates: {}, previewDate: null, introSeen: false };
 }
 function loadData() {
   let raw = {};
@@ -348,6 +364,7 @@ function loadData() {
     clean.step = VALID_STEPS.includes(raw.step) ? raw.step : 'welcome';
     clean.currentDay = START_LESSONS.some((lesson) => lesson.day === raw.currentDay) ? raw.currentDay : 1;
     clean.previewDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.previewDate || '') ? raw.previewDate : null;
+    clean.introSeen = raw.introSeen === true;
     return clean;
   }
   const migrated = blankData();
@@ -408,6 +425,8 @@ function setStep(next, day = data.currentDay) {
   data.currentDay = Number(day);
   save();
   render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  chat.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 function getDraft(lesson) {
   const key = String(lesson.day);
@@ -440,14 +459,20 @@ function nextLessonHtml(lesson) {
 function renderWelcome() {
   progress('Старт');
   const started = Object.keys(data.answers).length > 0 || totalStars() > 0;
-  chat.innerHTML = message('<strong>Здравствуй!</strong><br>В демо можно открыть любой из трёх уроков сразу и пройти их в любом порядке. В рабочем боте уроки будут открываться по одному в день. Можно остановиться и вернуться: черновики и готовые материалы останутся в этом браузере.') + message('<strong>Звёзды — отметки твоих маленьких побед.</strong><br>За основное задание дня — <strong>1 звезда</strong>. За дополнительную тренировку — ещё <strong>1 звезда</strong>. Собирай их, проходи от статуса «Новичок» до «Мастер старта» и смотри, как растёт твой прогресс. За весь маршрут можно получить <strong>28 звёзд</strong>. Это не соревнование с другими: важны твои действия, а не продажи или доход.') + message('Сейчас доступны <strong>три полных урока</strong>. Нажми «Выбрать любой урок», чтобы сразу перейти ко дню 1, 2 или 3.') + `<details><summary>Какие статусы можно получить</summary><div class="details-body"><p>Новичок — 0–5 ★<br>Исследователь — 6–12 ★<br>Практик — 13–20 ★<br>Стратег — 21–26 ★<br>Мастер старта — 27–28 ★</p><p class="hint">«Выпускник» — отдельная отметка за все 14 обязательных уроков.</p></div></details>` + `<div class="actions"><button class="primary" id="begin" type="button">${started ? 'Продолжить маршрут' : 'Начать с дня 1'} →</button><button class="secondary" id="showRoute" type="button">Выбрать любой урок 1–3</button></div>`;
+  chat.innerHTML = message('<strong>Здравствуй!</strong><br>«Старт без хаоса» — учебный маршрут для спокойного знакомства с новой деятельностью. Здесь не нужно сразу уметь продавать или красиво писать: каждый день мы разбираем один понятный шаг и сохраняем твой практический результат.') +
+    `<div class="message welcome-route"><div class="section-label">Как будет проходить обучение</div><div class="welcome-step"><span>14</span><p><strong>14 дней — 14 уроков.</strong><br>В рабочем боте каждый день будет приходить один новый урок. В этом демо первые три урока уже открыты, чтобы ты могла посмотреть их в любом порядке.</p></div><div class="welcome-step"><span>1</span><p><strong>Один день — одно практическое задание.</strong><br>Сначала короткое объяснение и пример, затем твои ответы, самопроверка и сохранённый материал. Можно остановиться и продолжить позже.</p></div><div class="welcome-step"><span>AI</span><p><strong>С нейросетью или самостоятельно.</strong><br>В первом уроке нейросеть не нужна: только спокойный диалог и твои ответы. Со второго урока познакомимся с DeepSeek и ChatGPT. Если сервис недоступен или не хочешь его использовать, будет самостоятельный путь — без потери звезды.</p></div></div>` +
+    '<div class="message star-rules"><div class="section-label">За что дают звёзды</div><div class="star-rule"><b>★</b><p><strong>Основная звезда</strong><br>За выполнение задания дня и самопроверку.</p></div><div class="star-rule"><b>★</b><p><strong>Дополнительная звезда</strong><br>За необязательную маленькую тренировку после урока.</p></div><p>За все 14 дней можно собрать <strong>до 28 звёзд</strong>. Они отмечают твои учебные действия и помогают видеть прогресс: от «Новичка» до «Мастера старта». Это не соревнование и не оценка продаж, дохода или размера команды.</p></div>' +
+    '<details><summary>Посмотреть статусы маршрута</summary><div class="details-body"><p>Новичок — 0–5 ★<br>Исследователь — 6–12 ★<br>Практик — 13–20 ★<br>Стратег — 21–26 ★<br>Мастер старта — 27–28 ★</p><p class="hint">«Выпускник» — отдельная отметка за все 14 обязательных уроков.</p></div></details>' +
+    '<p class="hint">Черновики и готовые материалы демо остаются только в этом браузере и никуда не отправляются автоматически.</p>' +
+    `<div class="actions"><button class="primary" id="begin" type="button">${started ? 'Продолжить маршрут' : 'Всё понятно — начать с дня 1'} →</button><button class="secondary" id="showRoute" type="button">Выбрать любой урок 1–3</button></div>`;
   document.querySelector('#begin').onclick = () => {
+    data.introSeen = true;
     const next = START_LESSONS.find((lesson) => !isCompleted(lesson.day));
     if (!started) setStep('lesson', 1);
     else if (next && canOpen(next.day)) setStep('lesson', next.day);
     else setStep('route');
   };
-  document.querySelector('#showRoute').onclick = () => setStep('route');
+  document.querySelector('#showRoute').onclick = () => { data.introSeen = true; setStep('route'); };
 }
 
 function renderRoute() {
@@ -456,7 +481,7 @@ function renderRoute() {
     const done = isCompleted(lesson.day);
     const available = canOpen(lesson.day);
     const state = done ? 'Выполнено · можно открыть снова' : available ? 'Доступно сейчас' : 'Откроется на следующий день';
-    const lessonAction = available ? `<button class="primary open-lesson" data-day="${lesson.day}" type="button">${done ? 'Открыть' : data.answers[String(lesson.day)] ? 'Продолжить' : 'Начать'} урок ${lesson.day} →</button>` : '';
+    const lessonAction = available ? `<button class="primary open-lesson" data-day="${lesson.day}" type="button">${done ? 'Открыть урок снова' : data.answers[String(lesson.day)] ? 'Продолжить' : 'Начать'} урок ${lesson.day} →</button>` : '';
     const materialAction = done ? `<button class="secondary open-material" data-day="${lesson.day}" type="button">Открыть материал</button>` : '';
     return `<article class="route-card ${done ? 'done' : ''} ${!available ? 'locked' : ''}"><span class="status-pill">День ${lesson.day} · ${state}</span><h3>${escapeHtml(lesson.title)}</h3><p>${escapeHtml(lesson.duration)}<br>${escapeHtml(lesson.result)}</p>${lessonAction}${materialAction}</article>`;
   }).join('');
@@ -494,6 +519,7 @@ function aiGuideHtml(guide) {
 }
 
 function promptDetailsHtml(lesson) {
+  if (!lesson.prompt) return '';
   const first = lesson.promptFirst === true;
   return `<details id="promptDetails" class="prompt-card" ${first ? 'open' : ''}><summary>${first ? 'Сначала скопируй готовый промпт' : 'Готовый промпт для нейросети'}</summary><div class="details-body">${first ? '<p class="prompt-lead"><strong>Выбери DeepSeek или ChatGPT из урока 2.</strong><br>Вставь этот промпт в новый чат. Нейросеть сначала задаст уточняющие вопросы — не нужно заранее придумывать позиционирование.</p>' : ''}<p class="hint">Скопируй текст и вставь его в выбранную нейросеть. Замени текст в квадратных скобках своими данными. Не добавляй контакты и личные сведения других людей. Ничего не отправляется автоматически.</p><pre id="promptText">${escapeHtml(lesson.prompt)}</pre><button class="primary copy-prompt" id="copyPrompt" type="button">Скопировать промпт</button><div id="copyStatus" class="hint" role="status"></div></div></details>`;
 }
@@ -512,20 +538,40 @@ function renderLesson() {
     (lesson.promptFirst ? promptBlock : '') +
     `<details class="example-card" open><summary>Пример — на него можно ориентироваться</summary><div class="details-body"><p class="example-note">Это пример, а не текст для обязательного копирования. Твой ответ может быть проще и другим.</p><div class="example">${text(lesson.example)}</div></div></details>` +
     `<div class="message task-card"><div class="section-label">Твоё задание · по шагам</div><ol>${lesson.steps.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol></div>` +
-    `<form id="lessonForm" novalidate>${lesson.fields.map((field) => `<div class="field ${field.final ? 'final-field' : ''}">${field.final ? '<div class="final-label">Итоговый результат урока</div>' : ''}<label for="field-${field.id}">${escapeHtml(field.label)}</label><div class="hint">${escapeHtml(field.hint)}</div><textarea id="field-${field.id}" data-field="${field.id}" rows="${field.rows}" placeholder="${escapeHtml(field.placeholder)}"></textarea></div>`).join('')}<div id="error" class="error" role="alert"></div><div class="actions"><button class="primary" type="submit">${isCompleted(lesson.day) ? 'Сохранить обновлённый материал' : 'Сохранить и перейти к самопроверке'}</button><button class="secondary" id="toRoute" type="button">Вернуться к маршруту</button></div><div class="draft-status">Черновик сохраняется при вводе только в этом браузере.</div></form>` +
+    `<form id="lessonForm" novalidate>${lesson.fields.map((field) => `<div class="field ${field.final ? 'final-field' : ''}">${field.final ? '<div class="final-label">Итоговый результат урока</div>' : ''}<label for="field-${field.id}">${escapeHtml(field.label)}</label><div class="hint">${escapeHtml(field.hint)}</div><textarea id="field-${field.id}" data-field="${field.id}" rows="${field.rows}" placeholder="${escapeHtml(field.placeholder)}"></textarea></div>`).join('')}<div id="error" class="error" role="alert"></div><div class="actions"><button class="primary" id="saveDraft" type="button">${isCompleted(lesson.day) ? 'Сохранить изменения в материале' : 'Сохранить мои ответы'}</button><button class="secondary" id="toCheck" type="submit">${isCompleted(lesson.day) ? 'Проверить обновлённый ответ' : 'Перейти к самопроверке'} →</button><button class="text-button" id="toRoute" type="button">Вернуться к маршруту</button></div><div class="draft-status">Ответы сохраняются при вводе в этом браузере. Кнопка сохранения оставляет тебя в уроке — ничего ниже не исчезнет.</div></form>` +
     (lesson.promptFirst ? '' : promptBlock) +
-    `<details class="no-ai-card"><summary>Как выполнить задание без нейросети</summary><div class="details-body"><ol>${lesson.noAI.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol></div></details>`;
+    (lesson.noAI ? `<details class="no-ai-card"><summary>Как выполнить задание без нейросети</summary><div class="details-body"><ol>${lesson.noAI.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ol></div></details>` : '');
   lesson.fields.forEach((field) => {
     const area = document.querySelector(`#field-${field.id}`);
     area.value = typeof draft[field.id] === 'string' ? draft[field.id] : '';
     area.oninput = () => { draft[field.id] = area.value; save(); };
   });
   document.querySelector('#toRoute').onclick = () => setStep('route');
-  document.querySelector('#copyPrompt').onclick = (event) => copyPrompt(lesson.prompt, event.currentTarget);
-  document.querySelector('#lessonForm').onsubmit = (event) => {
-    event.preventDefault();
+  const copyButton = document.querySelector('#copyPrompt');
+  if (copyButton) copyButton.onclick = (event) => copyPrompt(lesson.prompt, event.currentTarget);
+  function collectAnswers() {
     lesson.fields.forEach((field) => { draft[field.id] = document.querySelector(`#field-${field.id}`).value.trim(); });
     save();
+  }
+  document.querySelector('#saveDraft').onclick = () => {
+    collectAnswers();
+    const key = String(lesson.day);
+    if (isCompleted(lesson.day)) data.results[key] = { ...draft };
+    save();
+    document.querySelector('#error').textContent = '';
+    let status = document.querySelector('#saveStatus');
+    if (!status) {
+      status = document.createElement('div');
+      status.id = 'saveStatus';
+      status.className = 'save-status';
+      status.setAttribute('role', 'status');
+      document.querySelector('#saveDraft').after(status);
+    }
+    status.innerHTML = `<strong>Ответы сохранены.</strong> Ты остаёшься в уроке: можно продолжить писать${lesson.prompt ? ', вернуться к промпту' : ''}${lesson.noAI ? ' или открыть самостоятельный путь ниже' : ''}. Когда будешь готова, нажми «${isCompleted(lesson.day) ? 'Проверить обновлённый ответ' : 'Перейти к самопроверке'}».`;
+  };
+  document.querySelector('#lessonForm').onsubmit = (event) => {
+    event.preventDefault();
+    collectAnswers();
     const invalid = lesson.fields.find((field) => (draft[field.id] || '').length < field.minLength);
     if (invalid) {
       const number = lesson.fields.indexOf(invalid) + 1;
@@ -570,66 +616,81 @@ function renderCheck() {
       return;
     }
     const key = String(lesson.day);
-    const newStar = !isCompleted(lesson.day);
     data.results[key] = { ...draft };
-    if (newStar) {
-      data.mainStars[key] = true;
-      data.completionDates[key] = currentDate();
-    }
     setStep('star', lesson.day);
-    if (newStar) celebrateStar('Основная звезда');
   };
 }
 
-function celebrateStar(label) {
+function celebrateStar(label, withConfetti = true) {
+  window.clearTimeout(celebrationTimer);
+  document.querySelector('.confetti-layer')?.remove();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const layer = document.createElement('div');
   layer.className = 'confetti-layer';
-  layer.setAttribute('aria-hidden', 'true');
+  layer.setAttribute('role', 'status');
+  layer.setAttribute('aria-live', 'polite');
   const colors = ['#e66b4f', '#f2bd4f', '#79a98d', '#253d37', '#ffffff'];
-  if (!reducedMotion) {
-    for (let index = 0; index < 36; index += 1) {
+  if (withConfetti && !reducedMotion) {
+    for (let index = 0; index < 52; index += 1) {
       const piece = document.createElement('i');
       piece.className = 'confetti-piece';
       piece.style.setProperty('--piece-color', colors[index % colors.length]);
-      piece.style.setProperty('--tx', `${Math.round((Math.random() - 0.5) * 100)}vw`);
-      piece.style.setProperty('--ty', `${Math.round((Math.random() - 0.42) * 100)}vh`);
+      piece.style.setProperty('--tx', `${Math.round((Math.random() - 0.5) * 115)}vw`);
+      piece.style.setProperty('--ty', `${Math.round((Math.random() - 0.35) * 100)}vh`);
       piece.style.setProperty('--rotation', `${Math.round((Math.random() - 0.5) * 900)}deg`);
-      piece.style.setProperty('--delay', `${Math.round(Math.random() * 130)}ms`);
-      piece.style.setProperty('--duration', `${950 + Math.round(Math.random() * 450)}ms`);
+      piece.style.setProperty('--delay', `${Math.round(Math.random() * 260)}ms`);
+      piece.style.setProperty('--duration', `${1800 + Math.round(Math.random() * 900)}ms`);
       if (index % 4 === 0) piece.style.borderRadius = '50%';
       layer.appendChild(piece);
     }
   }
   const toast = document.createElement('div');
   toast.className = 'star-toast';
-  toast.innerHTML = `<span>★</span> +1 звезда<small>${escapeHtml(label)}</small>`;
+  toast.innerHTML = `<span>★</span><strong>${withConfetti ? '+1 звезда' : 'Сохранено'}</strong><small>${escapeHtml(label)}</small><button class="toast-close" type="button" aria-label="Закрыть сообщение">Продолжить</button>`;
   layer.appendChild(toast);
+  toast.querySelector('.toast-close').onclick = () => { window.clearTimeout(celebrationTimer); layer.remove(); };
   document.body.appendChild(layer);
-  window.setTimeout(() => layer.remove(), reducedMotion ? 1300 : 1900);
+  celebrationTimer = window.setTimeout(() => layer.remove(), reducedMotion ? 4000 : 6000);
 }
 
 function renderStar() {
   const lesson = getLesson();
-  if (!lesson || !isCompleted(lesson.day)) return setStep('route');
+  if (!lesson) return setStep('route');
+  const key = String(lesson.day);
+  if (!isCompleted(lesson.day)) {
+    progress(`День ${lesson.day} · результат готов`);
+    chat.innerHTML = '<div class="star star-pending"><div class="star-mark">☆</div><h2>Самопроверка пройдена</h2><p>Твой результат сохранён. Теперь получи основную звезду за выполненный урок.</p></div><div class="actions"><button class="primary claim-star" id="claimStar" type="button">Получить звезду ★</button><button class="secondary" id="backToLesson" type="button">Вернуться к ответам</button></div>';
+    document.querySelector('#claimStar').onclick = () => {
+      if (!isCompleted(lesson.day)) {
+        data.mainStars[key] = true;
+        data.completionDates[key] = currentDate();
+        save();
+        render();
+        celebrateStar('Основная звезда');
+      }
+    };
+    document.querySelector('#backToLesson').onclick = () => setStep('lesson', lesson.day);
+    return;
+  }
   progress(`День ${lesson.day} · готово`);
   const bonusDone = data.bonusStars[String(lesson.day)] === true;
   const bonusText = data.bonusAnswers[String(lesson.day)] || '';
-  const bonus = bonusDone ? message(`<strong>Дополнительная звезда получена.</strong><br>${escapeHtml(lesson.bonus.title)}<div class="material">${text(bonusText)}</div>`) : `<details class="bonus"><summary>Дополнительная тренировка · +1 звезда</summary><div class="details-body"><strong>${escapeHtml(lesson.bonus.title)}</strong><p>${escapeHtml(lesson.bonus.task)}</p><label for="bonusAnswer">Твой результат</label><textarea id="bonusAnswer" rows="4" placeholder="${escapeHtml(lesson.bonus.placeholder)}"></textarea><div id="bonusError" class="error" role="alert"></div><button class="secondary" id="bonusSubmit" type="button">Сохранить дополнительную тренировку</button><p class="hint">Это необязательно. Основной урок уже выполнен.</p></div></details>`;
-  chat.innerHTML = `<div class="star"><div class="star-mark">★</div><h2>День ${lesson.day} выполнен</h2><p>Основной результат сохранён: 1 звезда.<br>Всего: <strong>${totalStars()} из 28</strong> · Статус: <strong>${status()}</strong></p></div>` + bonus + nextLessonHtml(lesson) + `<div class="actions"><button class="secondary" id="materials" type="button">Открыть «Мои материалы»</button><button class="text-button" id="route" type="button">Вернуться к маршруту</button></div>`;
+  const bonus = bonusDone ? message(`<strong>Дополнительная звезда получена.</strong><br>${escapeHtml(lesson.bonus.title)}<div class="material">${text(bonusText)}</div>`) : `<details class="bonus"><summary>Дополнительная тренировка · +1 звезда</summary><div class="details-body"><strong>${escapeHtml(lesson.bonus.title)}</strong><p>${escapeHtml(lesson.bonus.task)}</p><label for="bonusAnswer">Твой результат</label><textarea id="bonusAnswer" rows="4" placeholder="${escapeHtml(lesson.bonus.placeholder)}"></textarea><div id="bonusError" class="error" role="alert"></div><button class="secondary" id="bonusSubmit" type="button">Получить дополнительную звезду</button><p class="hint">Это необязательно. Основной урок уже выполнен.</p></div></details>`;
+  chat.innerHTML = `<div class="star"><div class="star-mark">★</div><h2>День ${lesson.day} выполнен</h2><p>Основной результат сохранён: 1 звезда.<br>Всего: <strong>${totalStars()} из 28</strong> · Статус: <strong>${status()}</strong></p><button class="secondary replay-star" id="replayStar" type="button">Показать хлопушку ещё раз</button><div class="hint">Повторный показ не добавляет новых звёзд.</div></div>` + bonus + nextLessonHtml(lesson) + `<div class="actions"><button class="secondary" id="materials" type="button">Открыть «Мои материалы»</button><button class="text-button" id="route" type="button">Вернуться к маршруту</button></div>`;
+  document.querySelector('#replayStar').onclick = () => celebrateStar(bonusDone ? 'Твои звёзды уже сохранены' : 'Основная звезда уже сохранена');
   if (!bonusDone) {
     const area = document.querySelector('#bonusAnswer');
     area.value = bonusText;
-    area.oninput = () => { data.bonusAnswers[String(lesson.day)] = area.value; save(); };
+    area.oninput = () => { data.bonusAnswers[key] = area.value; save(); };
     document.querySelector('#bonusSubmit').onclick = () => {
       const value = area.value.trim();
-      data.bonusAnswers[String(lesson.day)] = value;
+      data.bonusAnswers[key] = value;
       if (value.length < lesson.bonus.minLength) {
         document.querySelector('#bonusError').textContent = lesson.bonus.minLength <= 1 ? 'Напиши хотя бы пару слов о выполненной тренировке. Черновик сохранён.' : `Запиши чуть подробнее — минимум ${lesson.bonus.minLength} символов. Черновик сохранён.`;
         save();
         return;
       }
-      data.bonusStars[String(lesson.day)] = true;
+      data.bonusStars[key] = true;
       render();
       celebrateStar('Дополнительная звезда');
     };
